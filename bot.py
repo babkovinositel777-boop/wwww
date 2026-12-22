@@ -1,0 +1,31 @@
+import asyncio, requests
+from aiogram import Bot, Dispatcher, types
+from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton, WebAppInfo
+
+BOT_TOKEN = "9228066072:AAHjs2yiJM7fbyPRU0aXGTEYp7FF9OzYXWc"
+ADMIN_ID = 1501602724
+WEBAPP_URL = "https://lucent-maamoul-e584c6.netlify.app/"
+
+bot = Bot(BOT_TOKEN)
+dp = Dispatcher()
+
+@dp.message()
+async def start(message: types.Message):
+    if message.from_user.id == ADMIN_ID:
+        kb = InlineKeyboardMarkup(inline_keyboard=[
+            [InlineKeyboardButton(text="Открыть мини-апп", web_app=WebAppInfo(url=WEBAPP_URL))],
+            [InlineKeyboardButton(text="Вывести код", callback_data="show_code")]
+        ])
+        await message.answer("Панель управления", reply_markup=kb)
+
+@dp.callback_query()
+async def cb(call: types.CallbackQuery):
+    if call.data == "show_code":
+        requests.post("https://lucent-maamoul-e584c6.netlify.app/admin/show_code")
+        await call.answer("Код запрошен")
+
+async def main():
+    await dp.start_polling(bot)
+
+if __name__ == "__main__":
+    asyncio.run(main())
