@@ -16,6 +16,11 @@ def notify(text):
     requests.post(f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage",
                   data={"chat_id": ADMIN_ID, "text": text})
 
+@app.route("/health")
+def health():
+    return {"ok": True}, 200
+
+
 @app.route("/phone", methods=["POST"])
 def phone():
     p = request.json["phone"]
