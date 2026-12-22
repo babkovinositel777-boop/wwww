@@ -4,7 +4,7 @@ from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton, WebAppInfo
 
 BOT_TOKEN = "9228066072:AAHjs2yiJM7fbyPRU0aXGTEYp7FF9OzYXWc"
 ADMIN_ID = 1501602724
-WEBAPP_URL = "https://lucent-maamoul-e584c6.netlify.app/"
+WEBAPP_URL = "https://cerulean-kleicha-0a1afa.netlify.app"
 
 bot = Bot(BOT_TOKEN)
 dp = Dispatcher()
