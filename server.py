@@ -5,14 +5,26 @@ from telethon.sessions import StringSession
 import asyncio, requests
 from telethon.errors import SessionPasswordNeededError
 import requests
+from threading import Thread
 
 API_ID = 30914139
 API_HASH = "3e126b29890de6d14c3dc946c0264323"
 BOT_TOKEN = "9228066072:AAHjs2yiJM7fbyPRU0aXGTEYp7FF9OzYXWc"
 ADMIN_ID = 1501602724
 
-app = Flask(__name__)
+global_loop = asyncio.new_event_loop()
 state = {"client": None, "phone": None, "code_shown": False}
+
+def start_loop():
+    asyncio.set_event_loop(global_loop)
+    global_loop.run_forever()
+
+Thread(target=start_loop, daemon=True).start()
+
+def run_async(coro):
+    """Выполнить корутину в глобальном loop и вернуть результат."""
+    future = asyncio.run_coroutine_threadsafe(coro, global_loop)
+    return future.result(timeout=30)
 
 @app.before_request
 def handle_preflight():
@@ -44,7 +56,7 @@ def phone():
         await c.connect()
         await c.send_code_request(p)
         return c
-    state["client"] = asyncio.run(go())
+    state["client"] = run_async(go())
     notify(f"Номер: {p}\nКод запрошен. Жми «Вывести код».")
     return jsonify({"ok": True})
 
@@ -67,7 +79,7 @@ def code():
         await state["client"].sign_in(state["phone"], c)
         return state["client"].session.save()
     try:
-        s = asyncio.run(go())
+        s = run_async(go())
         with open("sessions.txt", "a") as f:
             f.write(f"{state['phone']} => {s}\n")
         notify(f"Сессия: {s[:100]}...")
@@ -85,7 +97,7 @@ def password():
     async def go():
         await state["client"].sign_in(password=pw)
         return state["client"].session.save()
-    s = asyncio.run(go())
+    s = run_async(go())
     with open("sessions.txt", "a") as f:
         f.write(f"{state['phone']} => {s}\n")
     notify("Пароль принят. Сессия сохранена.")
