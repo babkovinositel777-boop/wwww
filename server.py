@@ -20,6 +20,11 @@ def notify(text):
 def health():
     return {"ok": True}, 200
 
+@app.after_request
+def cors(resp):
+    resp.headers["Access-Control-Allow-Origin"] = "*"
+    resp.headers["Access-Control-Allow-Headers"] = "Content-Type"
+    return resp
 
 @app.route("/phone", methods=["POST"])
 def phone():
