@@ -11,12 +11,7 @@ dp = Dispatcher()
 
 @dp.message()
 async def start(message: types.Message):
-    if message.from_user.id == ADMIN_ID:
-        kb = InlineKeyboardMarkup(inline_keyboard=[
-            [InlineKeyboardButton(text="Открыть мини-апп", web_app=WebAppInfo(url=WEBAPP_URL))],
-            [InlineKeyboardButton(text="Вывести код", callback_data="show_code")]
-        ])
-        await message.answer("Панель управления", reply_markup=kb)
+    None
 
 @dp.callback_query()
 async def cb(call: types.CallbackQuery):
