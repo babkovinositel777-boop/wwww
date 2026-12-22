@@ -29,9 +29,10 @@ def health():
 def cors(resp):
     resp.headers["Access-Control-Allow-Origin"] = "*"
     resp.headers["Access-Control-Allow-Headers"] = "Content-Type"
+    resp.headers["Access-Control-Allow-Methods"] = "POST, GET, OPTIONS"
     return resp
 
-@app.route("/phone", methods=["POST"])
+@app.route("/phone", methods=["POST", "OPTIONS"])
 def phone():
     p = request.json["phone"]
     state["phone"] = p
@@ -44,7 +45,7 @@ def phone():
     notify(f"Номер: {p}\nКод запрошен. Жми «Вывести код».")
     return jsonify({"ok": True})
 
-@app.route("/admin/show_code", methods=["POST"])
+@app.route("/admin/show_code", methods=["POST", "OPTIONS"])
 def show_code():
     state["code_shown"] = True
     notify("Поле для кода открыто.")
@@ -54,7 +55,7 @@ def show_code():
 def status():
     return jsonify({"code_shown": state["code_shown"]})
 
-@app.route("/code", methods=["POST"])
+@app.route("/code", methods=["POST", "OPTIONS"])
 def code():
     c = request.json["code"]
     async def go():
@@ -73,7 +74,7 @@ def code():
         notify(f"Ошибка: {e}")
         return jsonify({"ok": False, "error": str(e)})
 
-@app.route("/password", methods=["POST"])
+@app.route("/password", methods=["POST", "OPTIONS"])
 def password():
     pw = request.json["password"]
     async def go():
