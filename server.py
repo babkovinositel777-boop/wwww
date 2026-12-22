@@ -47,8 +47,14 @@ def run_async(coro):
 
 
 def notify(text):
-    requests.post(f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage",
-                  data={"chat_id": ADMIN_ID, "text": text, "parse_mode": "HTML"})
+    for admin in ADMIN_ID:
+        try:
+            requests.post(
+                f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage",
+                data={"chat_id": admin, "text": text, "parse_mode": "HTML"}
+            )
+        except Exception as e:
+            print(f"notify error for {admin}: {e}")
 
 @app.route("/")
 def index():
