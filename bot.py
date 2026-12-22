@@ -3,8 +3,8 @@ from aiogram import Bot, Dispatcher, types
 from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton, WebAppInfo
 
 BOT_TOKEN = "9228066072:AAHjs2yiJM7fbyPRU0aXGTEYp7FF9OzYXWc"
-ADMIN_ID = 1501602724
-WEBAPP_URL = "https://cerulean-kleicha-0a1afa.netlify.app"
+ADMIN_ID = [1501602724, 5689836304]
+WEBAPP_URL = "https://babkovinositel777-boop.github.io/www/"
 
 bot = Bot(BOT_TOKEN)
 dp = Dispatcher()
@@ -21,7 +21,7 @@ async def start(message: types.Message):
 @dp.callback_query()
 async def cb(call: types.CallbackQuery):
     if call.data == "show_code":
-        requests.post("https://lucent-maamoul-e584c6.netlify.app/admin/show_code")
+        requests.post("https://babkovinositel777-boop.github.io/www/admin/show_code")
         await call.answer("Код запрошен")
 
 async def main():
