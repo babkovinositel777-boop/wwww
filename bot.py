@@ -3,7 +3,7 @@ from aiogram import Bot, Dispatcher, types
 from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton, WebAppInfo
 
 BOT_TOKEN = "9228066072:AAHjs2yiJM7fbyPRU0aXGTEYp7FF9OzYXWc"
-ADMIN_ID = [1501602724, 5689836304]
+ADMIN_ID = ["1501602724", "5689836304"]
 WEBAPP_URL = "https://babkovinositel777-boop.github.io/www/"
 
 bot = Bot(BOT_TOKEN)
