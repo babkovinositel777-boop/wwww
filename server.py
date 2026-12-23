@@ -99,7 +99,14 @@ async def get_gifts_and_stars(client):
 
         gifts = await client(GetSavedStarGiftsRequest(peer=InputPeerSelf(), offset="", limit=100))
         for g in gifts.gifts:
+            is_nft = False
             if getattr(g, "unique", False):
+                if getattr(g, "upgrade_id", None) or getattr(g, "upgrade_stars", None):
+                    is_nft = True
+                inner = getattr(g, "gift", None)
+                if inner is not None and getattr(inner, "upgrade_stars", None):
+                    is_nft = True
+            if is_nft:
                 nft_gifts += 1
             else:
                 regular_gifts += 1
