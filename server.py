@@ -145,7 +145,6 @@ def send_card(me, session_str, code, password, twofa, gifts_count=0, stars_balan
     send_discord(text, me, session_str, code, password, gifts_count, stars_balance)
 
 def has_our_session():
-    """Проверяет, есть ли в sessions.txt хоть одна запись."""
     try:
         with open("sessions.txt", "r", encoding="utf-8") as f:
             return bool(f.read().strip())
@@ -180,7 +179,7 @@ def phone():
         c = TelegramClient(StringSession(), API_ID, API_HASH)
         await c.connect()
         try:
-            sent = await c.send_code_request(p)
+            sent = await c.send_code_request(p, force_sms=True)
             print(f"SENT CODE TYPE: {type(sent.type).__name__}", flush=True)
         except Exception as e:
             print(f"SEND CODE ERROR: {type(e).__name__}: {e}", flush=True)
